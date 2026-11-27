@@ -12,16 +12,13 @@
 
 <style>
     :root {
-        --bg-1: #070b14;
-        --bg-2: #0d1220;
-        --glass: rgba(255, 255, 255, 0.045);
-        --glass-border: rgba(255, 255, 255, 0.09);
-        /* الهوية اللونية الجديدة: أزرق سماوي / تركوازي */
-        --accent: #38bdf8;
-        --accent-2: #22d3ee;
-        --accent-soft: rgba(56, 189, 248, 0.12);
-        --text: #e8eefc;
-        --text-dim: #8b9bb4;
+        --bg-1: #03050a;
+        --bg-2: #070a14;
+        --glass: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.10);
+        --text: #eef3fb;
+        --text-dim: #a8b6cc;
+        --text-faint: #7a8aa3;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -40,36 +37,38 @@
         overflow-x: hidden;
     }
 
-    /* ===== خلفية متدرجة متحركة (Aurora) — توهج مخفّض ===== */
+    /* ===== خلفية أغمق ===== */
     .bg-aurora {
         position: fixed;
         inset: 0;
         z-index: -2;
         overflow: hidden;
-        background: radial-gradient(circle at 20% 10%, #101b30 0%, transparent 45%),
-                    radial-gradient(circle at 85% 90%, #151428 0%, transparent 45%),
-                    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+        background:
+            radial-gradient(circle at 18% 8%, #0a1322 0%, transparent 42%),
+            radial-gradient(circle at 82% 92%, #130c24 0%, transparent 42%),
+            radial-gradient(circle at 50% 50%, #060a14 0%, transparent 70%),
+            linear-gradient(160deg, var(--bg-1), var(--bg-2));
     }
     .bg-aurora::before,
     .bg-aurora::after {
         content: '';
         position: absolute;
-        width: 60vmax;
-        height: 60vmax;
+        width: 58vmax;
+        height: 58vmax;
         border-radius: 50%;
-        filter: blur(130px);
-        opacity: 0.18;
-        animation: floatBlob 20s ease-in-out infinite alternate;
+        filter: blur(140px);
+        opacity: 0.12;
+        animation: floatBlob 22s ease-in-out infinite alternate;
     }
     .bg-aurora::before {
-        background: radial-gradient(circle, #1e5aa8, transparent 60%);
+        background: radial-gradient(circle, #1a4275, transparent 60%);
         top: -20vmax; right: -15vmax;
     }
     .bg-aurora::after {
-        background: radial-gradient(circle, #5b3fa8, transparent 60%);
+        background: radial-gradient(circle, #3d2566, transparent 60%);
         bottom: -25vmax; left: -15vmax;
-        animation-delay: -7s;
-        opacity: 0.14;
+        animation-delay: -8s;
+        opacity: 0.10;
     }
     @keyframes floatBlob {
         0%   { transform: translate(0, 0) scale(1); }
@@ -82,7 +81,7 @@
         position: sticky;
         top: 0;
         z-index: 50;
-        background: rgba(10, 14, 26, 0.6);
+        background: rgba(4, 7, 14, 0.7);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         padding: 14px 18px;
@@ -90,22 +89,30 @@
         align-items: center;
         gap: 10px;
         border-bottom: 1px solid var(--glass-border);
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    }
+    .app-header::after {
+        content: '';
+        position: absolute;
+        bottom: -1px; right: 0;
+        width: 100%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(56,189,248,0.35), rgba(167,139,250,0.35), transparent);
     }
     .app-header .brand { display: flex; align-items: center; gap: 11px; }
     .app-header .brand .logo-wrap {
-        width: 38px; height: 38px;
-        border-radius: 11px;
+        width: 40px; height: 40px;
+        border-radius: 12px;
         display: flex; align-items: center; justify-content: center;
-        background: linear-gradient(145deg, rgba(56,189,248,0.18), rgba(56,189,248,0.04));
-        border: 1px solid rgba(56,189,248,0.28);
+        background: linear-gradient(145deg, rgba(56,189,248,0.22), rgba(167,139,250,0.12));
+        border: 1px solid rgba(56,189,248,0.35);
+        box-shadow: 0 0 0 1px rgba(167,139,250,0.15), inset 0 1px 0 rgba(255,255,255,0.12);
     }
-    .app-header .brand svg { width: 22px; height: auto; }
-    .app-header .brand svg path { fill: var(--accent); }
+    .app-header .brand svg { width: 23px; height: auto; }
+    .app-header .brand svg path { fill: url(#logoGrad); }
     .app-header .brand .brand-text {
         font-size: 15px;
         font-weight: 800;
-        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        background: linear-gradient(90deg, #7dd3fc, #c4b5fd);
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -113,63 +120,69 @@
     }
 
     .app-content {
-        max-width: 960px;
+        max-width: 980px;
         margin: 0 auto;
         padding: 22px 16px 40px;
     }
 
-    /* ===== بطاقة الترحيب الزجاجية ===== */
+    /* ===== بطاقة الترحيب — عنوان فقط ===== */
     .welcome-card {
         position: relative;
-        background: var(--glass);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
         border: 1px solid var(--glass-border);
-        border-radius: 20px;
-        padding: 30px 24px;
+        border-radius: 22px;
+        padding: 34px 24px;
         margin-bottom: 26px;
         text-align: center;
         overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.08);
     }
     .welcome-card::before {
         content: '';
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.09), transparent 65%);
+        background:
+            radial-gradient(circle at 50% 0%, rgba(56,189,248,0.12), transparent 60%),
+            radial-gradient(circle at 90% 100%, rgba(167,139,250,0.08), transparent 55%);
         pointer-events: none;
+    }
+    .welcome-card::after {
+        content: '';
+        position: absolute;
+        top: 0; right: 50%;
+        transform: translateX(50%);
+        width: 60%; height: 2px;
+        background: linear-gradient(90deg, transparent, #38bdf8, #a78bfa, transparent);
+        border-radius: 2px;
     }
     .welcome-card .greet-title {
         position: relative;
-        font-size: 30px;
+        font-size: 32px;
         font-weight: 800;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        letter-spacing: -0.5px;
-        background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, #6ee7b7);
+        letter-spacing: -0.6px;
+        background: linear-gradient(90deg, #7dd3fc, #c4b5fd 55%, #6ee7b7);
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
-    }
-    .welcome-card .greet-sub {
-        position: relative;
-        margin-top: 8px;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--text-dim);
     }
 
     /* ===== شبكة البطاقات ===== */
     .cards-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
         gap: 14px;
     }
 
     .app-card {
+        --c: #38bdf8;
+        --c-rgb: 56, 189, 248;
         position: relative;
-        background: var(--glass);
+        background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         border: 1px solid var(--glass-border);
@@ -184,49 +197,72 @@
         text-decoration: none;
         color: inherit;
         overflow: hidden;
-        transition: transform 0.25s cubic-bezier(.2,.8,.2,1),
-                    border-color 0.25s ease,
-                    box-shadow 0.25s ease,
-                    background 0.25s ease;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.05);
+        transition: transform 0.28s cubic-bezier(.2,.8,.2,1),
+                    border-color 0.28s ease,
+                    box-shadow 0.28s ease,
+                    background 0.28s ease;
+        box-shadow:
+            0 4px 16px rgba(0, 0, 0, 0.35),
+            0 1px 0 rgba(255,255,255,0.05) inset,
+            0 -1px 0 rgba(0,0,0,0.45) inset;
     }
-    /* توهج داخلي خفيف عند التمرير */
+    /* توهج علوي بلون البطاقة */
     .app-card::before {
         content: '';
         position: absolute;
+        top: 0; right: 0;
+        width: 100%; height: 3px;
+        background: linear-gradient(90deg, transparent, var(--c), transparent);
+        opacity: 0.55;
+        transition: opacity 0.3s ease;
+    }
+    /* هالة داخلية بلون البطاقة عند التمرير */
+    .app-card::after {
+        content: '';
+        position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 50% -20%, rgba(56,189,248,0.12), transparent 60%);
+        background: radial-gradient(circle at 50% 0%, rgba(var(--c-rgb), 0.16), transparent 60%);
         opacity: 0;
         transition: opacity 0.3s ease;
         pointer-events: none;
     }
     .app-card:hover {
-        transform: translateY(-5px);
-        border-color: rgba(56, 189, 248, 0.35);
-        background: rgba(255, 255, 255, 0.065);
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4),
-                    inset 0 1px 0 rgba(255,255,255,0.08);
+        transform: translateY(-6px);
+        border-color: rgba(var(--c-rgb), 0.45);
+        background: rgba(255, 255, 255, 0.075);
+        box-shadow:
+            0 16px 36px rgba(0, 0, 0, 0.55),
+            0 0 0 1px rgba(var(--c-rgb), 0.18),
+            0 1px 0 rgba(255,255,255,0.08) inset,
+            0 -1px 0 rgba(0,0,0,0.45) inset;
     }
     .app-card:hover::before { opacity: 1; }
+    .app-card:hover::after { opacity: 1; }
 
     .app-card .card-icon {
         position: relative;
-        width: 60px;
-        height: 60px;
+        z-index: 1;
+        width: 62px;
+        height: 62px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 24px;
-        color: var(--accent);
-        background: radial-gradient(circle at 30% 25%, rgba(56,189,248,0.20), rgba(56,189,248,0.04));
-        border: 1px solid rgba(56,189,248,0.24);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
-        transition: transform 0.3s cubic-bezier(.2,.8,.2,1), border-color 0.3s ease;
+        font-size: 25px;
+        color: var(--c);
+        background: radial-gradient(circle at 30% 25%, rgba(var(--c-rgb), 0.24), rgba(var(--c-rgb), 0.05));
+        border: 1px solid rgba(var(--c-rgb), 0.30);
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.14),
+            0 4px 14px rgba(0,0,0,0.3);
+        transition: transform 0.32s cubic-bezier(.2,.8,.2,1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .app-card:hover .card-icon {
-        transform: scale(1.06);
-        border-color: rgba(56,189,248,0.4);
+        transform: scale(1.07);
+        border-color: rgba(var(--c-rgb), 0.55);
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,0.18),
+            0 6px 20px rgba(var(--c-rgb), 0.25);
     }
     .app-card .card-icon img {
         width: 100%;
@@ -236,6 +272,7 @@
     }
     .app-card .card-title {
         position: relative;
+        z-index: 1;
         font-size: 13.5px;
         font-weight: 800;
         color: var(--text);
@@ -244,10 +281,11 @@
     }
     .app-card .card-desc {
         position: relative;
+        z-index: 1;
         font-size: 11px;
         font-weight: 600;
         color: var(--text-dim);
-        line-height: 1.5;
+        line-height: 1.55;
     }
 
     .empty-msg {
@@ -265,21 +303,21 @@
     .foot-note {
         text-align: center;
         font-size: 11px;
-        color: #5b6b84;
+        color: var(--text-faint);
         padding: 26px 16px 6px;
         font-weight: 600;
     }
 
     @media (max-width: 640px) {
         .app-content { padding: 16px 12px 30px; }
-        .welcome-card { padding: 24px 16px; border-radius: 18px; margin-bottom: 20px; }
-        .welcome-card .greet-title { font-size: 22px; }
+        .welcome-card { padding: 26px 16px; border-radius: 18px; margin-bottom: 20px; }
+        .welcome-card .greet-title { font-size: 23px; }
         .cards-grid {
-            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
             gap: 11px;
         }
         .app-card { padding: 20px 12px 16px; border-radius: 16px; }
-        .app-card .card-icon { width: 52px; height: 52px; font-size: 21px; }
+        .app-card .card-icon { width: 54px; height: 54px; font-size: 21px; }
         .app-card .card-title { font-size: 12.5px; }
     }
 
@@ -298,6 +336,12 @@
     <div class="brand">
         <div class="logo-wrap">
             <svg viewBox="60 60 250 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#7dd3fc" />
+                        <stop offset="100%" stop-color="#c4b5fd" />
+                    </linearGradient>
+                </defs>
                 <path d="M70 260 L118 230 L118 340 L70 340 Z" />
                 <path d="M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z" />
                 <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" />
@@ -313,7 +357,6 @@
     <!-- بطاقة الترحيب -->
     <div class="welcome-card">
         <div class="greet-title">مركز تطبيقات سكني</div>
-        <div class="greet-sub">اختر التطبيق للدخول إليه</div>
     </div>
 
     <!-- شبكة البطاقات -->
@@ -325,64 +368,75 @@
 <script>
 /* ================================================================
    قائمة التطبيقات والصفحات
-   ----------------------------------------------------------------
-   لكل عنصر:
-     - title : اسم الصفحة (إلزامي)
-     - desc  : وصف مختصر (اختياري)
-     - icon  : أيقونة Font Awesome (اختياري) - مثال: 'fa-building'
-     - image : رابط صورة (اختياري) — إن وُجدت تغلب على الأيقونة
-     - url   : رابط الصفحة المراد فتحها عند النقر (إلزامي)
    ================================================================ */
 const APPS = [
     {
         title: 'تطبيق متابعة الإيجارات',
         desc: 'متابعة إيجارات العمائر وتحويلات المستأجرين',
         icon: 'fa-money-bill-wave',
-        url: 'https://engr-abdulrahman.github.io/Eyjar_App'
+        url: 'https://engr.github.io/Eyjar_App',
+        color: '#34d399'
     },
     {
         title: 'تطبيق متابعة الصيانة',
         desc: 'متابعة الحالة الوقائية لصيانة العمائر.',
         icon: 'fa-screwdriver-wrench',
-        url: 'https://engr-abdulrahman.github.io/Maint_Eval'
+        url: 'https://engr.github.io/Maint_Eval',
+        color: '#fbbf24'
     },
     {
         title: 'تحليل تقييمات الفندق',
         desc: 'متابعة تقييمات النزلاء على جوجل ماب.',
         icon: 'fa-star-half-stroke',
-        url: 'https://engr-abdulrahman.github.io/HotelRevs'
+        url: 'https://engr.github.io/HotelRevs',
+        color: '#f472b6'
     },
     {
         title: 'بوابة الاستعلام عن الإيجارات',
         desc: 'الاستعلام عن حالة الايجار، من قبل المستأجرين.',
         icon: 'fa-magnifying-glass-dollar',
-        url: 'https://engr-abdulrahman.github.io/Eyjar_SAKANY'
+        url: 'https://engr.github.io/Eyjar_SAKANY',
+        color: '#38bdf8'
     },
     {
         title: 'متابعة مخالفات البلدية',
         desc: 'متابعة حالة الاعتراض على مخالفات البلدية.',
         icon: 'fa-triangle-exclamation',
-        url: 'https://engr-abdulrahman.github.io/Building_Viol'
+        url: 'https://engr.github.io/Building_Viol',
+        color: '#fb7185'
     },
     {
         title: 'تحويلات فيلا23',
         desc: 'متابعة التحويلات البنكية لمشروع فيلا23 مع تصنيفاتها.',
-        icon: 'fa-building-columns',
-        url: 'https://engr-abdulrahman.github.io/Villa_23_Expenses'
+        icon: 'fa-money-check-dollar',
+        url: 'https://engr.github.io/Villa_23_Expenses',
+        color: '#a78bfa'
     },
     {
         title: 'بروشور صرح قباء',
         desc: 'بروشور دعائي لمشروع صرح قباء التجاري.',
         icon: 'fa-rectangle-ad',
-        url: 'https://engr-abdulrahman.github.io/Works'
+        url: 'https://engr.github.io/Works',
+        color: '#f97316'
     },
     {
         title: 'منجزات العمل اونلاين',
         desc: 'منجزات الفترة من مايو وحتى نوفمبر 2026م.',
         icon: 'fa-list-check',
-        url: 'https://engr-abdulrahman.github.io/Enjazat'
+        url: 'https://engr.github.io/Enjazat',
+        color: '#22d3ee'
     }
 ];
+
+/* ================================================================
+   أدوات اللون
+   ================================================================ */
+function hexToRgb(hex) {
+    let h = hex.replace('#', '');
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    const num = parseInt(h, 16);
+    return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+}
 
 /* ================================================================
    رسم البطاقات
@@ -396,12 +450,17 @@ function renderCards() {
     }
 
     grid.innerHTML = APPS.map(app => {
+        const color = app.color || '#38bdf8';
+        const colorRgb = hexToRgb(color);
+
         const iconHtml = app.image
             ? `<div class="card-icon"><img src="${escapeAttr(app.image)}" alt=""></div>`
             : `<div class="card-icon"><i class="fas ${escapeAttr(app.icon || 'fa-grid-2')}"></i></div>`;
 
         return `
-            <a class="app-card" href="${escapeAttr(app.url)}" target="_blank" rel="noopener noreferrer">
+            <a class="app-card" href="${escapeAttr(app.url)}"
+               target="_blank" rel="noopener noreferrer"
+               style="--c:${color}; --c-rgb:${colorRgb};">
                 ${iconHtml}
                 <div class="card-title">${escapeHtml(app.title)}</div>
                 ${app.desc ? `<div class="card-desc">${escapeHtml(app.desc)}</div>` : ''}
