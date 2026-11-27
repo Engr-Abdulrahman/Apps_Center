@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>تطبيقات وصفحات الشركة - سكني</title>
+<title>مركز تطبيقات سكني</title>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 400'%3E%3Crect width='350' height='400' fill='%230a0e1a' rx='30'/%3E%3Cpath d='M70 260 L118 230 L118 340 L70 340 Z' fill='%23ffffff'/%3E%3Cpath d='M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z' fill='%23ffffff'/%3E%3Cpath d='M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z' fill='%23ffffff'/%3E%3Cpath d='M274 248 L292 266 L292 340 L274 340 Z' fill='%23ffffff'/%3E%3C/svg%3E">
 
@@ -58,31 +58,23 @@
         padding-bottom: 30px;
     }
 
-    /* بطاقة ترحيب */
+    /* بطاقة ترحيب — سطر واحد بخط كبير */
     .welcome-card {
         background: linear-gradient(135deg, #1e3a2f, #1a1f2e);
         border-radius: 10px;
-        padding: 20px;
+        padding: 24px 20px;
         margin-bottom: 18px;
         border: 1px solid rgba(74, 222, 128, 0.2);
+        text-align: center;
     }
-    .welcome-card .greet-hello {
-        font-size: 14px;
-        color: #94a3b8;
-        font-weight: 600;
-        margin-bottom: 4px;
-    }
-    .welcome-card .greet-name {
-        font-size: 20px;
+    .welcome-card .greet-title {
+        font-size: 26px;
         font-weight: 800;
         color: #e2e8f0;
-        word-break: break-word;
-    }
-    .welcome-card .greet-sub {
-        font-size: 13px;
-        color: #94a3b8;
-        font-weight: 600;
-        margin-top: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: -0.3px;
     }
 
     /* ===== شبكة البطاقات ===== */
@@ -180,8 +172,8 @@
 
     @media (max-width: 640px) {
         .app-content { padding: 12px; }
-        .welcome-card { padding: 16px; }
-        .welcome-card .greet-name { font-size: 17px; }
+        .welcome-card { padding: 18px 14px; }
+        .welcome-card .greet-title { font-size: 20px; }
         .cards-grid {
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 10px;
@@ -203,7 +195,7 @@
             <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" fill="#fbbf24" />
             <path d="M274 248 L292 266 L292 340 L274 340 Z" fill="#fbbf24" />
         </svg>
-        <div class="brand-text">تطبيقات وصفحات الشركة</div>
+        <div class="brand-text">شركة سكني للمقاولات</div>
     </div>
 </div>
 
@@ -211,15 +203,13 @@
 <div class="app-content">
     <!-- بطاقة الترحيب -->
     <div class="welcome-card">
-        <div class="greet-hello">🏢 شركة سكني للمقاولات</div>
-        <div class="greet-name">بوابة التطبيقات الموحدة</div>
-        <div class="greet-sub">اختر التطبيق أو الصفحة التي تريد الدخول إليها</div>
+        <div class="greet-title">مركز تطبيقات سكني</div>
     </div>
 
     <!-- شبكة البطاقات -->
     <div class="cards-grid" id="cardsGrid"></div>
 
-    <div class="foot-note">© شركة سكني للمقاولات — بوابة التطبيقات الموحدة</div>
+    <div class="foot-note">© شركة سكني للمقاولات — مركز تطبيقات سكني</div>
 </div>
 
 <script>
