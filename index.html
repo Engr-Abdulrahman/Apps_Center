@@ -38,7 +38,7 @@
         -webkit-font-smoothing: antialiased;
     }
 
-    /* ===== خلفية مبسّطة (بدون blur ضخم) ===== */
+    /* ===== خلفية مبسّطة ===== */
     .bg-aurora {
         position: fixed;
         inset: 0;
@@ -50,7 +50,6 @@
             linear-gradient(160deg, var(--bg-1), var(--bg-2));
         will-change: auto;
     }
-    /* شكلان ناعمان بدل blur 140px */
     .bg-aurora::before,
     .bg-aurora::after {
         content: '';
@@ -160,6 +159,42 @@
         -webkit-text-fill-color: transparent;
     }
 
+    /* ===== أقسام ===== */
+    .section {
+        margin-bottom: 30px;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding: 0 4px;
+    }
+    .section-header .section-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        background: rgba(var(--sec-rgb), 0.14);
+        border: 1px solid rgba(var(--sec-rgb), 0.30);
+        color: var(--sec-c);
+    }
+    .section-header .section-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.3px;
+    }
+    .section-header .section-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(var(--sec-rgb), 0.35), transparent);
+        border-radius: 1px;
+    }
+
     /* ===== شبكة البطاقات ===== */
     .cards-grid {
         display: grid;
@@ -192,7 +227,6 @@
             0 4px 16px rgba(0, 0, 0, 0.35),
             0 1px 0 rgba(255,255,255,0.05) inset;
     }
-    /* توهج علوي بلون البطاقة */
     .app-card::before {
         content: '';
         position: absolute;
@@ -275,7 +309,7 @@
         font-weight: 600;
     }
 
-    /* ===== جوال: أداء أخف بكثير ===== */
+    /* ===== جوال ===== */
     @media (max-width: 640px) {
         .bg-aurora::before,
         .bg-aurora::after {
@@ -287,6 +321,9 @@
         .app-content { padding: 16px 12px 30px; }
         .welcome-card { padding: 26px 16px; border-radius: 18px; margin-bottom: 20px; }
         .welcome-card .greet-title { font-size: 23px; }
+        .section { margin-bottom: 24px; }
+        .section-header .section-title { font-size: 16px; }
+        .section-header .section-icon { width: 30px; height: 30px; font-size: 13px; }
         .cards-grid {
             grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
             gap: 11px;
@@ -296,12 +333,10 @@
         .app-card .card-title { font-size: 12.5px; }
     }
 
-    /* ===== احترام تقليل الحركة ===== */
     @media (prefers-reduced-motion: reduce) {
         .app-card, .app-card .card-icon { transition: none; }
     }
 
-    /* ===== الأجهزة الضعيفة: إزالة الظلال الثقيلة ===== */
     @media (hover: none) and (pointer: coarse) {
         .app-card { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
         .app-card:hover { transform: none; }
@@ -340,18 +375,47 @@
         <div class="greet-title">شركة سكني للمقاولات</div>
     </div>
 
-    <!-- شبكة البطاقات -->
-    <div class="cards-grid" id="cardsGrid"></div>
+    <!-- الأقسام -->
+    <div id="sectionsContainer"></div>
 
     <div class="foot-note">© شركة سكني للمقاولات</div>
 </div>
 
 <script>
 /* ================================================================
-   قائمة التطبيقات والصفحات
+   قائمة التطبيقات مع تحديد القسم
    ================================================================ */
-const APPS = [
+const SECTIONS = [
     {
+        id: 'buildings',
+        title: 'العمائر',
+        icon: 'fa-building',
+        color: '#38bdf8'
+    },
+    {
+        id: 'contracting',
+        title: 'المقاولات',
+        icon: 'fa-helmet-safety',
+        color: '#fbbf24'
+    },
+    {
+        id: 'hotel',
+        title: 'الفندق',
+        icon: 'fa-hotel',
+        color: '#f472b6'
+    },
+    {
+        id: 'extra',
+        title: 'ملحقة',
+        icon: 'fa-folder-plus',
+        color: '#a78bfa'
+    }
+];
+
+const APPS = [
+    /* ===== العمائر ===== */
+    {
+        section: 'buildings',
         title: 'تطبيق متابعة الإيجارات',
         desc: 'متابعة إيجارات العمائر وتحويلات المستأجرين',
         icon: 'fa-money-bill-wave',
@@ -359,6 +423,7 @@ const APPS = [
         color: '#34d399'
     },
     {
+        section: 'buildings',
         title: 'تطبيق متابعة الصيانة',
         desc: 'متابعة الحالة الوقائية لصيانة العمائر.',
         icon: 'fa-screwdriver-wrench',
@@ -366,20 +431,17 @@ const APPS = [
         color: '#fbbf24'
     },
     {
-        title: 'تحليل تقييمات الفندق',
-        desc: 'متابعة تقييمات النزلاء على جوجل ماب [بيانات تجريبية حاليا].',
-        icon: 'fa-star-half-stroke',
-        url: 'https://engr-abdulrahman.github.io/HotelRevs',
-        color: '#f472b6'
-    },
-    {
+        section: 'buildings',
         title: 'بوابة الاستعلام عن الإيجارات',
         desc: 'الاستعلام عن حالة الايجار، من قبل المستأجرين [قيد التطوير حاليا].',
         icon: 'fa-magnifying-glass-dollar',
         url: 'https://engr-abdulrahman.github.io/Eyjar_SAKANY',
         color: '#38bdf8'
     },
+
+    /* ===== المقاولات ===== */
     {
+        section: 'contracting',
         title: 'متابعة مخالفات البلدية',
         desc: 'متابعة حالة الاعتراض على مخالفات البلدية.',
         icon: 'fa-triangle-exclamation',
@@ -387,6 +449,7 @@ const APPS = [
         color: '#fb7185'
     },
     {
+        section: 'contracting',
         title: 'تحويلات فيلا23',
         desc: 'متابعة التحويلات البنكية لمشروع فيلا23 مع تصنيفاتها.',
         icon: 'fa-money-check-dollar',
@@ -394,6 +457,7 @@ const APPS = [
         color: '#a78bfa'
     },
     {
+        section: 'contracting',
         title: 'بروشور صرح قباء',
         desc: 'بروشور دعائي لمشروع صرح قباء التجاري.',
         icon: 'fa-rectangle-ad',
@@ -401,20 +465,7 @@ const APPS = [
         color: '#f97316'
     },
     {
-        title: 'منجزات العمل اونلاين',
-        desc: 'أعمال الفترة من مايو وحتى نوفمبر 2026م.',
-        icon: 'fa-list-check',
-        url: 'https://engr-abdulrahman.github.io/Enjazat',
-        color: '#22d3ee'
-    },
-    {
-        title: 'شاشة الاستقبال',
-        desc: 'فكرة جديدة لشاشة الاستقبال في الفندق.',
-        icon: 'fa-tv',
-        url: 'https://engr-abdulrahman.github.io/Reception_Screen',
-        color: '#818cf8'
-    },
-    {
+        section: 'contracting',
         title: 'مقترح لعرض السعر',
         desc: 'فكرة تجريبية لعرض السعر.',
         icon: 'fa-tags',
@@ -422,11 +473,40 @@ const APPS = [
         color: '#4ade80'
     },
     {
+        section: 'contracting',
         title: 'متابعة المواعيد',
         desc: 'تواريخ انتهاء الرخص والسجلات [بيانات تجريبية حاليا].',
         icon: 'fa-calendar-days',
         url: 'https://engr-abdulrahman.github.io/Expiry_Dates',
         color: '#e879f9'
+    },
+
+    /* ===== الفندق ===== */
+    {
+        section: 'hotel',
+        title: 'تحليل تقييمات الفندق',
+        desc: 'متابعة تقييمات النزلاء على جوجل ماب [بيانات تجريبية حاليا].',
+        icon: 'fa-star-half-stroke',
+        url: 'https://engr-abdulrahman.github.io/HotelRevs',
+        color: '#f472b6'
+    },
+    {
+        section: 'hotel',
+        title: 'شاشة الاستقبال',
+        desc: 'فكرة جديدة لشاشة الاستقبال في الفندق.',
+        icon: 'fa-tv',
+        url: 'https://engr-abdulrahman.github.io/Reception_Screen',
+        color: '#818cf8'
+    },
+
+    /* ===== ملحقة ===== */
+    {
+        section: 'extra',
+        title: 'منجزات العمل اونلاين',
+        desc: 'أعمال الفترة من مايو وحتى نوفمبر 2026م.',
+        icon: 'fa-list-check',
+        url: 'https://engr-abdulrahman.github.io/Enjazat',
+        color: '#22d3ee'
     }
 ];
 
@@ -441,32 +521,50 @@ function hexToRgb(hex) {
 }
 
 /* ================================================================
-   رسم البطاقات
+   رسم الأقسام والبطاقات
    ================================================================ */
-function renderCards() {
-    const grid = document.getElementById('cardsGrid');
+function renderSections() {
+    const container = document.getElementById('sectionsContainer');
 
     if (!APPS.length) {
-        grid.innerHTML = `<div class="empty-msg">📭 لا توجد تطبيقات مضافة حتى الآن</div>`;
+        container.innerHTML = `<div class="empty-msg">📭 لا توجد تطبيقات مضافة حتى الآن</div>`;
         return;
     }
 
-    grid.innerHTML = APPS.map(app => {
-        const color = app.color || '#38bdf8';
-        const colorRgb = hexToRgb(color);
+    container.innerHTML = SECTIONS.map(sec => {
+        const secApps = APPS.filter(a => a.section === sec.id);
+        if (!secApps.length) return '';
 
-        const iconHtml = app.image
-            ? `<div class="card-icon"><img src="${escapeAttr(app.image)}" alt=""></div>`
-            : `<div class="card-icon"><i class="fas ${escapeAttr(app.icon || 'fa-grid-2')}"></i></div>`;
+        const secRgb = hexToRgb(sec.color);
+
+        const cardsHtml = secApps.map(app => {
+            const color = app.color || '#38bdf8';
+            const colorRgb = hexToRgb(color);
+
+            const iconHtml = app.image
+                ? `<div class="card-icon"><img src="${escapeAttr(app.image)}" alt=""></div>`
+                : `<div class="card-icon"><i class="fas ${escapeAttr(app.icon || 'fa-grid-2')}"></i></div>`;
+
+            return `
+                <a class="app-card" href="${escapeAttr(app.url)}"
+                   target="_blank" rel="noopener noreferrer"
+                   style="--c:${color}; --c-rgb:${colorRgb};">
+                    ${iconHtml}
+                    <div class="card-title">${escapeHtml(app.title)}</div>
+                    ${app.desc ? `<div class="card-desc">${escapeHtml(app.desc)}</div>` : ''}
+                </a>
+            `;
+        }).join('');
 
         return `
-            <a class="app-card" href="${escapeAttr(app.url)}"
-               target="_blank" rel="noopener noreferrer"
-               style="--c:${color}; --c-rgb:${colorRgb};">
-                ${iconHtml}
-                <div class="card-title">${escapeHtml(app.title)}</div>
-                ${app.desc ? `<div class="card-desc">${escapeHtml(app.desc)}</div>` : ''}
-            </a>
+            <div class="section" style="--sec-c:${sec.color}; --sec-rgb:${secRgb};">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas ${escapeAttr(sec.icon)}"></i></div>
+                    <div class="section-title">${escapeHtml(sec.title)}</div>
+                    <div class="section-line"></div>
+                </div>
+                <div class="cards-grid">${cardsHtml}</div>
+            </div>
         `;
     }).join('');
 }
@@ -487,7 +585,7 @@ function escapeAttr(str) {
 /* ================================================================
    الإقلاع
    ================================================================ */
-window.addEventListener('DOMContentLoaded', renderCards);
+window.addEventListener('DOMContentLoaded', renderSections);
 </script>
 </body>
 </html>
