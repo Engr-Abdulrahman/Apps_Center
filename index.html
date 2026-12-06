@@ -38,7 +38,7 @@
         -webkit-font-smoothing: antialiased;
     }
 
-    /* ===== خلفية مبسّطة ===== */
+    /* ===== خلفية ===== */
     .bg-aurora {
         position: fixed;
         inset: 0;
@@ -48,7 +48,6 @@
             radial-gradient(circle at 18% 8%, #0a1322 0%, transparent 42%),
             radial-gradient(circle at 82% 92%, #130c24 0%, transparent 42%),
             linear-gradient(160deg, var(--bg-1), var(--bg-2));
-        will-change: auto;
     }
     .bg-aurora::before,
     .bg-aurora::after {
@@ -117,7 +116,7 @@
         padding: 22px 16px 40px;
     }
 
-    /* ===== عنوان الشركة (نص فقط بدون بطاقة) ===== */
+    /* ===== عنوان الشركة ===== */
     .company-title {
         font-size: 32px;
         font-weight: 800;
@@ -188,14 +187,14 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: 8px; /* تقليل المسافة بين عناصر البطاقة */
+        gap: 8px;
         cursor: pointer;
         text-decoration: none;
         color: inherit;
         overflow: hidden;
         contain: layout paint style;
         content-visibility: auto;
-        contain-intrinsic-size: 220px;
+        contain-intrinsic-size: 240px;
         transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         box-shadow:
             0 4px 16px rgba(0, 0, 0, 0.35),
@@ -220,17 +219,17 @@
     }
     .app-card:hover::before { opacity: 1; }
 
-    /* الأيقونة مستطيلة بحواف دائرية */
+    /* الأيقونة المستطيلة - أكبر */
     .app-card .card-icon {
         position: relative;
         z-index: 1;
-        width: 72px;
-        height: 56px;
-        border-radius: 14px;
+        width: 84px;
+        height: 64px;
+        border-radius: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 25px;
+        font-size: 28px;
         color: var(--c);
         background: rgba(var(--c-rgb), 0.14);
         border: 1px solid rgba(var(--c-rgb), 0.30);
@@ -244,12 +243,12 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        border-radius: 14px;
+        border-radius: 16px;
     }
     .app-card .card-title {
         position: relative;
         z-index: 1;
-        font-size: 15px; /* تكبير العنوان */
+        font-size: 15px;
         font-weight: 800;
         color: var(--text);
         line-height: 1.4;
@@ -303,8 +302,8 @@
             gap: 11px;
         }
         .app-card { padding: 18px 12px 15px; border-radius: 16px; gap: 7px; }
-        .app-card .card-icon { width: 64px; height: 50px; font-size: 21px; border-radius: 12px; }
-        .app-card .card-icon img { border-radius: 12px; }
+        .app-card .card-icon { width: 74px; height: 56px; font-size: 24px; border-radius: 14px; }
+        .app-card .card-icon img { border-radius: 14px; }
         .app-card .card-title { font-size: 13.5px; }
     }
 
@@ -345,70 +344,66 @@
 
 <!-- ===== المحتوى ===== -->
 <div class="app-content">
-    <!-- عنوان الشركة (نص فقط) -->
     <div class="company-title">شركة سكني للمقاولات</div>
-
-    <!-- الأقسام -->
     <div id="sectionsContainer"></div>
-
     <div class="foot-note">© شركة سكني للمقاولات</div>
 </div>
 
 <script>
 /* ================================================================
-   الأقسام
+   الأقسام مع اللون الأساسي لكل قسم
    ================================================================ */
 const SECTIONS = [
-    { id: 'buildings',   title: 'العمائر',   icon: 'fa-building',       color: '#38bdf8' },
-    { id: 'contracting', title: 'المقاولات', icon: 'fa-helmet-safety',  color: '#fbbf24' },
-    { id: 'hotel',       title: 'الفندق',    icon: 'fa-hotel',          color: '#f472b6' },
-    { id: 'extra',       title: 'ملحقة',     icon: 'fa-folder-plus',    color: '#a78bfa' }
+    { id: 'buildings',   title: 'العمائر',   icon: 'fa-building',      color: '#38bdf8' }, /* أزرق سماوي */
+    { id: 'contracting', title: 'المقاولات', icon: 'fa-helmet-safety', color: '#f97316' }, /* برتقالي */
+    { id: 'hotel',       title: 'الفندق',    icon: 'fa-hotel',         color: '#e0c080' }, /* أصفر بيج */
+    { id: 'extra',       title: 'ملحقة',     icon: 'fa-folder-plus',   color: '#10b981' }  /* أخضر زمردي */
 ];
 
 /* ================================================================
-   التطبيقات مع تحديد القسم
+   التطبيقات — كل تطبيق يأخذ درجة مشتقة من لون قسمه
    ================================================================ */
 const APPS = [
-    /* ===== العمائر ===== */
+    /* ===== العمائر (درجات أزرق سماوي) ===== */
     { section: 'buildings', title: 'تطبيق متابعة الإيجارات',
       desc: 'متابعة إيجارات العمائر وتحويلات المستأجرين',
-      icon: 'fa-money-bill-wave', url: 'https://engr-abdulrahman.github.io/Eyjar_App', color: '#34d399' },
+      icon: 'fa-money-bill-wave', url: 'https://engr-abdulrahman.github.io/Eyjar_App', color: '#38bdf8' },
     { section: 'buildings', title: 'تطبيق متابعة الصيانة',
       desc: 'متابعة الحالة الوقائية لصيانة العمائر.',
-      icon: 'fa-screwdriver-wrench', url: 'https://engr-abdulrahman.github.io/Maint_Eval', color: '#fbbf24' },
+      icon: 'fa-screwdriver-wrench', url: 'https://engr-abdulrahman.github.io/Maint_Eval', color: '#22a8e0' },
     { section: 'buildings', title: 'بوابة الاستعلام عن الإيجارات',
       desc: 'الاستعلام عن حالة الايجار، من قبل المستأجرين [قيد التطوير حاليا].',
-      icon: 'fa-magnifying-glass-dollar', url: 'https://engr-abdulrahman.github.io/Eyjar_SAKANY', color: '#38bdf8' },
+      icon: 'fa-magnifying-glass-dollar', url: 'https://engr-abdulrahman.github.io/Eyjar_SAKANY', color: '#60a5fa' },
 
-    /* ===== المقاولات ===== */
+    /* ===== المقاولات (درجات برتقالي) ===== */
     { section: 'contracting', title: 'متابعة مخالفات البلدية',
       desc: 'متابعة حالة الاعتراض على مخالفات البلدية.',
-      icon: 'fa-triangle-exclamation', url: 'https://engr-abdulrahman.github.io/Building_Viol', color: '#fb7185' },
+      icon: 'fa-triangle-exclamation', url: 'https://engr-abdulrahman.github.io/Building_Viol', color: '#f97316' },
     { section: 'contracting', title: 'تحويلات فيلا23',
       desc: 'متابعة التحويلات البنكية لمشروع فيلا23 مع تصنيفاتها.',
-      icon: 'fa-money-check-dollar', url: 'https://engr-abdulrahman.github.io/Villa_23_Expenses', color: '#a78bfa' },
+      icon: 'fa-money-check-dollar', url: 'https://engr-abdulrahman.github.io/Villa_23_Expenses', color: '#fb923c' },
     { section: 'contracting', title: 'بروشور صرح قباء',
       desc: 'بروشور دعائي لمشروع صرح قباء التجاري.',
-      icon: 'fa-rectangle-ad', url: 'https://engr-abdulrahman.github.io/Works', color: '#f97316' },
+      icon: 'fa-rectangle-ad', url: 'https://engr-abdulrahman.github.io/Works', color: '#ea7317' },
     { section: 'contracting', title: 'مقترح لعرض السعر',
       desc: 'فكرة تجريبية لعرض السعر.',
-      icon: 'fa-tags', url: 'https://engr-abdulrahman.github.io/Price_Offer', color: '#4ade80' },
+      icon: 'fa-tags', url: 'https://engr-abdulrahman.github.io/Price_Offer', color: '#f59e0b' },
     { section: 'contracting', title: 'متابعة المواعيد',
       desc: 'تواريخ انتهاء الرخص والسجلات [بيانات تجريبية حاليا].',
-      icon: 'fa-calendar-days', url: 'https://engr-abdulrahman.github.io/Expiry_Dates', color: '#e879f9' },
+      icon: 'fa-calendar-days', url: 'https://engr-abdulrahman.github.io/Expiry_Dates', color: '#fbbf24' },
 
-    /* ===== الفندق ===== */
+    /* ===== الفندق (درجات أصفر بيج) ===== */
     { section: 'hotel', title: 'تحليل تقييمات الفندق',
       desc: 'متابعة تقييمات النزلاء على جوجل ماب [بيانات تجريبية حاليا].',
-      icon: 'fa-star-half-stroke', url: 'https://engr-abdulrahman.github.io/HotelRevs', color: '#f472b6' },
+      icon: 'fa-star-half-stroke', url: 'https://engr-abdulrahman.github.io/HotelRevs', color: '#e0c080' },
     { section: 'hotel', title: 'شاشة الاستقبال',
       desc: 'فكرة جديدة لشاشة الاستقبال في الفندق.',
-      icon: 'fa-tv', url: 'https://engr-abdulrahman.github.io/Reception_Screen', color: '#818cf8' },
+      icon: 'fa-tv', url: 'https://engr-abdulrahman.github.io/Reception_Screen', color: '#d4af6a' },
 
-    /* ===== ملحقة ===== */
+    /* ===== ملحقة (درجات أخضر زمردي) ===== */
     { section: 'extra', title: 'منجزات العمل اونلاين',
       desc: 'أعمال الفترة من مايو وحتى نوفمبر 2026م.',
-      icon: 'fa-list-check', url: 'https://engr-abdulrahman.github.io/Enjazat', color: '#22d3ee' }
+      icon: 'fa-list-check', url: 'https://engr-abdulrahman.github.io/Enjazat', color: '#10b981' }
 ];
 
 /* ================================================================
@@ -439,16 +434,17 @@ function renderSections() {
         const secRgb = hexToRgb(sec.color);
 
         const cardsHtml = secApps.map(app => {
-            const color = app.color || '#38bdf8';
+            const color = app.color || sec.color;
             const colorRgb = hexToRgb(color);
 
             const iconHtml = app.image
                 ? `<div class="card-icon"><img src="${escapeAttr(app.image)}" alt=""></div>`
                 : `<div class="card-icon"><i class="fas ${escapeAttr(app.icon || 'fa-grid-2')}"></i></div>`;
 
+            /* فتح الرابط في نفس التاب (بدون target="_blank") */
             return `
                 <a class="app-card" href="${escapeAttr(app.url)}"
-                   target="_blank" rel="noopener noreferrer"
+                   rel="noopener"
                    style="--c:${color}; --c-rgb:${colorRgb};">
                     ${iconHtml}
                     <div class="card-title">${escapeHtml(app.title)}</div>
